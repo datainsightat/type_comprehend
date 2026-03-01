@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Type &amp; Comprehend — AI Curriculum</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ─── Header ─────────────────────────────────────────────── -->
+  <header id="app-header">
+    <div class="header-left">
+      <a href="../index.html" class="back-link" title="Zurück zu datainsight.at">← datainsight.at</a>
+      <span class="app-title">Type &amp; Comprehend</span>
+    </div>
+    <div class="header-center">
+      <div class="progress-wrapper" title="">
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+        <span class="progress-label" id="progress-label">0 / 5</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="lang-btn" id="lang-de" data-lang="de">DE</button>
+      <button class="lang-btn" id="lang-en" data-lang="en">EN</button>
+    </div>
+  </header>
+
+  <!-- ─── Main ────────────────────────────────────────────────── -->
+  <main id="app-main">
+
+    <!-- Home: category selector -->
+    <section id="screen-home" class="screen active">
+      <h1 id="home-title">KI-Curriculum</h1>
+      <p id="home-subtitle">Wähle eine Kategorie und starte dein Typing-Training.</p>
+      <div id="category-list" class="category-list"></div>
+    </section>
+
+    <!-- Category: topic list within a category -->
+    <section id="screen-category" class="screen">
+      <div class="category-header">
+        <button class="btn-back" id="btn-back-home">← Übersicht</button>
+        <h2 id="category-title-display"></h2>
+        <p id="category-progress-text"></p>
+      </div>
+      <div id="topic-list" class="topic-list"></div>
+    </section>
+
+    <!-- Typing screen -->
+    <section id="screen-typing" class="screen">
+      <div class="typing-header">
+        <h2 id="typing-title"></h2>
+        <div class="stats-bar">
+          <span class="stat"><span class="stat-label" id="label-wpm">WPM</span><span class="stat-value" id="stat-wpm">0</span></span>
+          <span class="stat"><span class="stat-label" id="label-accuracy">Genauigkeit</span><span class="stat-value" id="stat-accuracy">100%</span></span>
+          <span class="stat"><span class="stat-label" id="label-time">Zeit</span><span class="stat-value" id="stat-time">0:00</span></span>
+          <span class="stat"><span class="stat-label" id="label-progress-chars">Fortschritt</span><span class="stat-value" id="stat-progress">0%</span></span>
+        </div>
+      </div>
+
+      <!-- The styled text display -->
+      <div id="text-display-wrapper">
+        <div id="text-display" aria-hidden="true"></div>
+        <!-- Invisible textarea overlaid on display -->
+        <textarea
+          id="typing-input"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          aria-label="Tippe hier"
+        ></textarea>
+      </div>
+
+      <div class="typing-hint" id="typing-hint">Klicke hier und tippe los…</div>
+      <button class="btn-secondary" id="btn-restart-topic">↺ Neustart</button>
+    </section>
+
+    <!-- Score card -->
+    <section id="screen-score" class="screen">
+      <div class="scorecard">
+        <h2 id="score-title">✓ Abgeschlossen!</h2>
+        <div class="score-grid">
+          <div class="score-item">
+            <span class="score-num" id="score-wpm">—</span>
+            <span class="score-desc" id="score-wpm-label">WPM</span>
+          </div>
+          <div class="score-item">
+            <span class="score-num" id="score-acc">—</span>
+            <span class="score-desc" id="score-acc-label">Genauigkeit</span>
+          </div>
+          <div class="score-item">
+            <span class="score-num" id="score-time">—</span>
+            <span class="score-desc" id="score-time-label">Zeit</span>
+          </div>
+        </div>
+        <div id="best-score-note"></div>
+      </div>
+    </section>
+
+    <!-- Comprehension questions -->
+    <section id="screen-questions" class="screen">
+      <h2 id="questions-title">Verständnisfragen</h2>
+      <p id="questions-intro">Beantworte die Fragen in eigenen Worten. Es gibt kein Richtig oder Falsch.</p>
+      <div id="questions-list"></div>
+      <button class="btn-primary" id="btn-next-topic">Nächstes Thema →</button>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
