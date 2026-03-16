@@ -4,14 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Type &amp; Comprehend — AI Curriculum</title>
+  <script>(function(){var t=localStorage.getItem('de_toolkit_theme')||'blue';document.documentElement.setAttribute('data-theme',t);})();</script>
+  <link rel="stylesheet" href="../../shared-theme.css">
   <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="../../img/datainsight_logo_v01_400.png">
 </head>
 <body>
 
   <!-- ─── Header ─────────────────────────────────────────────── -->
   <header id="app-header">
-    <div class="header-left">
-      <a href="../index.html" class="back-link" title="Zurück zu datainsight.at">← datainsight.at</a>
+    <div class="header-left" style="display:flex;align-items:center;gap:10px;">
+      <img src="../../img/datainsight_logo_v01_400.png" alt="DataInsight.at" style="height:26px;width:auto;display:block;">
       <span class="app-title">Type &amp; Comprehend</span>
     </div>
     <div class="header-center">
@@ -23,8 +26,10 @@
       </div>
     </div>
     <div class="header-right">
+      <span class="streak-badge" id="streak-badge" title="Consecutive days"></span>
       <button class="lang-btn" id="lang-de" data-lang="de">DE</button>
       <button class="lang-btn" id="lang-en" data-lang="en">EN</button>
+      <a href="../../index.html" class="back-link" title="Zurück zu datainsight.at">← datainsight.at</a>
     </div>
   </header>
 
@@ -33,8 +38,13 @@
 
     <!-- Home: category selector -->
     <section id="screen-home" class="screen active">
-      <h1 id="home-title">KI-Curriculum</h1>
-      <p id="home-subtitle">Wähle eine Kategorie und starte dein Typing-Training.</p>
+      <div class="home-hero">
+        <div class="home-tag">⌨️ Type &amp; Learn</div>
+        <h1 id="home-title">KI-Curriculum</h1>
+        <p id="home-subtitle">Wähle eine Kategorie und starte dein Typing-Training.</p>
+        <div class="home-hero-divider"></div>
+      </div>
+      <p class="home-section-label">Kategorien</p>
       <div id="category-list" class="category-list"></div>
     </section>
 
@@ -63,6 +73,11 @@
       <!-- The styled text display -->
       <div id="text-display-wrapper">
         <div id="text-display" aria-hidden="true"></div>
+        <!-- Pause overlay -->
+        <div id="pause-overlay" class="pause-overlay hidden">
+          <span class="pause-icon">⏸</span>
+          <span id="pause-label">Paused — start typing to continue</span>
+        </div>
         <!-- Invisible textarea overlaid on display -->
         <textarea
           id="typing-input"
@@ -97,6 +112,10 @@
           </div>
         </div>
         <div id="best-score-note"></div>
+        <div id="heatmap-section" class="heatmap-section hidden">
+          <div class="heatmap-title" id="heatmap-title">Error Heatmap</div>
+          <div id="heatmap-bars" class="heatmap-bars"></div>
+        </div>
       </div>
     </section>
 
