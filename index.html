@@ -7,42 +7,103 @@
   <script>(function(){var t=localStorage.getItem('de_toolkit_theme')||'blue';document.documentElement.setAttribute('data-theme',t);})();</script>
   <link rel="stylesheet" href="../../shared-theme.css">
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="../../shared-page.css">
   <link rel="icon" type="image/png" href="../../img/datainsight_logo_v01_400.png">
 </head>
 <body>
 
   <!-- ─── Header ─────────────────────────────────────────────── -->
-  <header id="app-header">
-    <div class="header-left" style="display:flex;align-items:center;gap:10px;">
-      <img src="../../img/datainsight_logo_v01_400.png" alt="DataInsight.at" style="height:26px;width:auto;display:block;">
-      <span class="app-title">Type &amp; Comprehend</span>
-    </div>
-    <div class="header-center">
-      <div class="progress-wrapper" title="">
-        <div class="progress-bar-bg">
-          <div class="progress-bar-fill" id="progress-fill"></div>
-        </div>
-        <span class="progress-label" id="progress-label">0 / 5</span>
+  <header id="app-header" class="site-nav type-nav">
+    <div class="site-nav-inner">
+      <a class="site-brand" href="../../index.html" aria-label="DataInsight home">
+        <img src="../../img/datainsight_logo_v01_400.png" alt="DataInsight.at">
+        <span class="site-brand-copy">
+          <span class="site-brand-name">DataInsight</span>
+          <span class="site-brand-sub">Pipelines · Agents · Humans</span>
+        </span>
+      </a>
+      <div class="site-main-menus">
+        <details class="site-menu">
+          <summary>Model</summary>
+          <div class="site-menu-dropdown">
+            <div class="site-menu-label">Understand the system</div>
+            <a class="site-menu-item" href="../../index.html?view=concepts"><strong>The Connection Model</strong><small>How pipelines, agents, and humans work together</small></a>
+            <a class="site-menu-item" href="../../index.html?view=projects"><strong>Blueprints</strong><small>End-to-end systems in practice</small></a>
+          </div>
+        </details>
+        <details class="site-menu">
+          <summary>Prompts</summary>
+          <div class="site-menu-dropdown">
+            <div class="site-menu-label">Field-ready templates</div>
+            <a class="site-menu-item" href="../../index.html?mode=pipelines"><strong>Data Pipelines</strong><small>Design, operate, and recover data flows</small></a>
+            <a class="site-menu-item" href="../../index.html?mode=agent-engineering"><strong>Agent Engineering</strong><small>Tools, decisions, memory, and governance</small></a>
+            <a class="site-menu-item" href="../../index.html?mode=consumers"><strong>Human-facing Agents</strong><small>Alerts, recommendations, and operational handoffs</small></a>
+          </div>
+        </details>
+        <details class="site-menu">
+          <summary>Signals</summary>
+          <div class="site-menu-dropdown">
+            <div class="site-menu-label">Evaluate the landscape</div>
+            <a class="site-menu-item" href="../../index.html?view=market"><strong>Market Watch</strong><small>Tools and models worth evaluating</small></a>
+            <a class="site-menu-item" href="../../index.html?view=skills"><strong>Human Skills</strong><small>Judgment, ownership, and accountability</small></a>
+          </div>
+        </details>
+        <details class="site-menu">
+          <summary>Build</summary>
+          <div class="site-menu-dropdown">
+            <div class="site-menu-label">Put the model to work</div>
+            <a class="site-menu-item" href="../../tools/pipeline-builder/index.html"><strong>Pipeline Builder</strong><small>Design data and agent flows</small></a>
+            <a class="site-menu-item" href="../../tools/agent_human_interface/index.html"><strong>Agent-Human Interface</strong><small>See decisions and approvals move</small></a>
+            <a class="site-menu-item" href="../../agents/harlie/index.html"><strong>H.A.R.L.I.E.</strong><small>Agent operations behind the toolkit</small></a>
+          </div>
+        </details>
       </div>
+      <div class="site-nav-spacer"></div>
+      <a class="site-back" href="../../index.html">Toolkit ↗</a>
     </div>
-    <div class="header-right">
-      <span class="streak-badge" id="streak-badge" title="Consecutive days"></span>
-      <button class="lang-btn" id="lang-de" data-lang="de">DE</button>
-      <button class="lang-btn" id="lang-en" data-lang="en">EN</button>
-      <a href="../../index.html" class="back-link" title="Zurück zu datainsight.at">← datainsight.at</a>
+    <div class="site-subnav">
+      <div class="site-subnav-inner">
+        <div class="site-subnav-context"><span>Model</span><strong>Type &amp; Comprehend</strong></div>
+        <nav class="site-subnav-links" aria-label="Learning and specifications">
+          <a class="site-section-link" href="../../concepts/foundation/index.html">Foundation</a>
+          <a class="site-section-link active" href="index.html" aria-current="page">Type &amp; Comprehend</a>
+          <a class="site-section-link" href="../../concepts/adpl/index.html">ADPL</a>
+          <a class="site-section-link" href="../../concepts/ahil/index.html">AHIL</a>
+        </nav>
+        <div class="type-subnav-actions">
+          <div class="header-center">
+            <div class="progress-wrapper" title="">
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progress-fill"></div>
+              </div>
+              <span class="progress-label" id="progress-label">0 / 5</span>
+            </div>
+          </div>
+          <div class="header-right">
+            <span class="streak-badge" id="streak-badge" title="Consecutive days"></span>
+            <button class="lang-btn" id="lang-de" data-lang="de">DE</button>
+            <button class="lang-btn" id="lang-en" data-lang="en">EN</button>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
 
   <!-- ─── Main ────────────────────────────────────────────────── -->
-  <main id="app-main">
+  <main id="app-main" class="site-page type-page">
 
     <!-- Home: category selector -->
     <section id="screen-home" class="screen active">
-      <div class="home-hero">
-        <div class="home-tag">⌨️ Type &amp; Learn</div>
-        <h1 id="home-title">KI-Curriculum</h1>
-        <p id="home-subtitle">Wähle eine Kategorie und starte dein Typing-Training.</p>
+      <div class="site-hero home-hero">
+        <div class="site-hero-badge home-tag">Learn by typing · Explain by understanding</div>
+        <h1 id="home-title">Verstehe, was Systeme verbindet.</h1>
+        <p id="home-subtitle">Lerne die Grundlagen hinter Datenpipelines, Agenten und menschlicher Steuerung – durch Tippen und Erklären.</p>
         <div class="home-hero-divider"></div>
+        <div class="site-model-line" aria-label="Data, agent, and human learning path">
+          <span class="site-model-step"><span><small>Foundation</small><strong>Understand the data</strong></span><span>01</span></span>
+          <span class="site-model-step"><span><small>Intelligence</small><strong>Understand the agent</strong></span><span>02</span></span>
+          <span class="site-model-step"><span><small>Authority</small><strong>Understand the human role</strong></span><span>03</span></span>
+        </div>
       </div>
       <p class="home-section-label">Kategorien</p>
       <div id="category-list" class="category-list"></div>
@@ -130,5 +191,6 @@
   </main>
 
   <script src="app.js"></script>
+  <script src="../../shared-page.js"></script>
 </body>
 </html>

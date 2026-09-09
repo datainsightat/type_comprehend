@@ -156,8 +156,8 @@ const els = {
 // ── i18n strings ────────────────────────────────────────────────
 const i18n = {
   de: {
-    homeTitle:       'KI-Curriculum',
-    homeSubtitle:    'Wähle eine Kategorie und starte dein Typing-Training.',
+    homeTitle:       'Verstehe, was Systeme verbindet.',
+    homeSubtitle:    'Lerne die Grundlagen hinter Datenpipelines, Agenten und menschlicher Steuerung – durch Tippen und Erklären.',
     wpm:             'WPM',
     accuracy:        'Genauigkeit',
     time:            'Zeit',
@@ -182,8 +182,8 @@ const i18n = {
     heatmapEmpty:    'Perfekt \u2014 keine Tippfehler!',
   },
   en: {
-    homeTitle:       'AI Curriculum',
-    homeSubtitle:    'Choose a category and start your typing practice.',
+    homeTitle:       'Understand what connects the system.',
+    homeSubtitle:    'Learn the foundations behind data pipelines, agents, and human control by typing and explaining them.',
     wpm:             'WPM',
     accuracy:        'Accuracy',
     time:            'Time',
